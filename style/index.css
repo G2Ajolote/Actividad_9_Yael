@@ -1,0 +1,113 @@
+/* Paleta centrada en morado, elementos centrados vertical y horizontalmente */
+
+:root{
+    --bg-1: #2b0a3d; /* morado oscuro */
+    --bg-2: #5b2a86; /* morado medio */
+    --accent: #9b59ff; /* morado claro/acento */
+    --glass: rgba(255,255,255,0.06);
+    --white-semi: rgba(255,255,255,0.95);
+}
+
+*{box-sizing:border-box}
+
+html,body{
+    height:100%;
+    margin:0;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 60%, #7b3be6 100%);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+}
+
+/* Centrar todo en la página */
+body{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    gap:18px;
+    padding:24px;
+}
+
+/* Estilo común para inputs y botón para que coincidan en ancho y alineación */
+input, button{
+    width:360px;
+    max-width:92vw;
+    border-radius:12px;
+    outline:none;
+    box-shadow: 0 6px 18px rgba(11,6,23,0.35);
+    transition: transform .14s ease, box-shadow .14s ease, background .14s ease;
+}
+
+/* Inputs */
+input[type="text"],
+input[type="number"]{
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), var(--glass));
+    border: 1px solid rgba(255,255,255,0.07);
+    padding:14px 18px;
+    color:var(--white-semi);
+    font-size:16px;
+    text-align:center; /* placeholder y texto centrados */
+    -webkit-text-fill-color: var(--white-semi);
+}
+
+/* Centrar placeholder específicamente y ajustar color */
+input::placeholder{
+    color: rgba(255,255,255,0.75);
+    opacity:1;
+    text-align:center;
+}
+
+/* Quitar flechas del number en WebKit y Firefox */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button{
+    -webkit-appearance:none;
+    margin:0;
+}
+input[type="number"]{
+    -moz-appearance:textfield;
+}
+
+/* Efectos al enfocar */
+input:focus{
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(11,6,23,0.45), 0 0 0 4px rgba(155,89,255,0.09);
+    border-color: rgba(155,89,255,0.6);
+}
+
+/* Botón */
+button{
+    background: linear-gradient(90deg, var(--accent), #6f3ce8);
+    border:none;
+    color:white;
+    font-weight:700;
+    padding:12px 18px;
+    cursor:pointer;
+    font-size:15px;
+    margin-top:6px;
+    border-radius:12px;
+    box-shadow: 0 8px 28px rgba(123,59,230,0.28);
+    text-transform:uppercase;
+}
+
+button:hover{
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: 0 14px 40px rgba(123,59,230,0.36);
+}
+
+button:active{
+    transform: translateY(0);
+    box-shadow: 0 6px 18px rgba(11,6,23,0.28);
+}
+
+/* Accesibilidad: foco visible en teclado */
+button:focus, input:focus{
+    box-shadow: 0 10px 30px rgba(11,6,23,0.45), 0 0 0 5px rgba(155,89,255,0.12);
+}
+
+/* Ajustes responsivos */
+@media (max-width:420px){
+    input, button{
+        width:92vw;
+    }
+}
